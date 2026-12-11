@@ -1,2 +1,11 @@
 # Neuralese-1.1
-Experimental Python prototype for reliable sparse state synchronization using predictive updates, ACK/NACK validation, retransmission, integrity checks, and automatic full-state recovery. Includes deterministic network simulation and regression tests to evaluate bandwidth efficiency and synchronization reliability.
+I’ve published Neuralese v1.1 on GitHub.
+
+An experimental approach to predictive sparse-delta state synchronization.
+
+Instead of repeatedly transmitting complete states, Neuralese explores transmitting compact corrections, with ACK/NACK validation, retries and checkpoint recovery.
+
+Open source for review, testing and feedback.
+
+
+#Python #Networking #AI #DistributedSystems
