@@ -24,10 +24,7 @@ pip install numpy
 python neura1.1.py
 ```
 
-This runs the built-in tests. **Known issue:** 2 of the 13 tests fail (checked with Python 3.12 and NumPy 2.5):
-
-- `test_lost_ack_and_duplicate_delivery_cached_ack`
-- `test_retry_exhaustion_abandons_cleanly`
+This runs the 13 built-in tests.
 
 ## Use it in code
 

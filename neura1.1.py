@@ -177,8 +177,11 @@ class ReliableNeuraleseV11:
     return self.forward_bytes + self.reverse_bytes
 
   def is_synced(self) -> bool:
+    # After an abandoned or rejected update both sides can still hold the same
+    # old state, but the receiver is missing an update until recovery is done.
     return (
-        self.tx_ver == self.rx_ver
+        not self.recovery_required
+        and self.tx_ver == self.rx_ver
         and self.tx_epoch == self.rx_epoch
         and self.tx_recovery_epoch == self.rx_recovery_epoch
         and state_digest(self.tx_anchor) == state_digest(self.rx_anchor)
@@ -549,7 +552,9 @@ class TestReliableNeuraleseV11(unittest.TestCase):
     self.s1 = np.linspace(0.0, 0.01, self.N)
 
   def test_lost_ack_and_duplicate_delivery_cached_ack(self):
-    cfg = TransportConfig(data_loss=0.0, ack_loss=0.0, rto_ms=40.0, max_retries=3)
+    # The timeout must exceed the longest round trip (about 67 ms). Otherwise the
+    # packet is resent again before the reply to the first retry can arrive.
+    cfg = TransportConfig(data_loss=0.0, ack_loss=0.0, rto_ms=100.0, max_retries=3)
     t = ReliableNeuraleseV11(self.s0, cfg, seed=1)
     orig_rev = t.link.sample_rev
     call_idx = {"n": 0}
